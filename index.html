@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            background-color: #0d0d0d;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .buttons button {
+            padding: 10px 15px;
+            background-color: #1f1f1f;
+            border: 1px solid #444;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .buttons button:hover {
+            background-color: #333;
+        }
+
+        #chart {
+            height: 500px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Mi Panel de Trading</h1>
+
+        <div class="buttons">
+            <button onclick="loadChart('BTCUSD')">Bitcoin</button>
+            <button onclick="loadChart('SPX')">S&P500</button>
+            <button onclick="loadChart('XAUUSD')">Oro</button>
+            <button onclick="loadChart('NVDA')">Nvidia</button>
+            <button onclick="loadChart('MSFT')">Microsoft</button>
+        </div>
+
+        <div id="tradingview-widget-container">
+            <div id="chart"></div>
+        </div>
+    </div>
+
+    <script src="https://s3.tradingview.com/tv.js"></script>
+
+    <script>
+        function loadChart(symbol) {
+            new TradingView.widget({
+                "width": "100%",
+                "height": 500,
+                "symbol": symbol,
+                "interval": "D",
+                "timezone": "Etc/UTC",
+                "theme": "dark",
+                "style": "1",
+                "locale": "es",
+                "container_id": "chart",
+                "studies": [
+                    "MASimple@tv-basicstudies",
+                    "MAExp@tv-basicstudies",
+                    "RSI@tv-basicstudies",
+                    "BollingerBands@tv-basicstudies",
+                    "VWAP@tv-basicstudies"
+                ]
+            });
+        }
+
+        // Cargar Bitcoin al inicio
+        loadChart("BTCUSD");
+    </script>
+
+</body>
+</html>
